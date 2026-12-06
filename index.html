@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador OPH - Tituladora - Tablas Claves | Administración UNASAM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            unasam: {
+              navy: '#0b4f8a',
+              deep: '#1e3a8a',
+              dark: '#083358',
+              skyLight: '#e0f2fe',
+              skyMid: '#bae6fd',
+              roseLight: '#fce7f3',
+              roseMid: '#fbcfe8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, #fce7f3 48%, #f8fafc 100%);
+      color: #0f172a;
+    }
+
+    /* Estilos de tablas académicas institucionales UNASAM en pantalla */
+    .academic-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .academic-table th,
+    .academic-table td {
+      border: 1px solid #bae6fd;
+      padding: 10px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+    .academic-table th {
+      background-color: #0b4f8a;
+      color: #ffffff;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+      letter-spacing: 0.05em;
+    }
+    .academic-table tr:nth-child(even) td {
+      background-color: #f0f9ff;
+    }
+    .academic-table tr:nth-child(odd) td {
+      background-color: #fffafd;
+    }
+
+    /* Estilos para impresión en formato APA 7.ª edición */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        font-family: "Times New Roman", Times, serif !important;
+        color: #000000 !important;
+      }
+      .print-section {
+        display: block !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin-bottom: 24px !important;
+      }
+      .academic-table {
+        border-collapse: collapse !important;
+        border-top: 1.5pt solid #000000 !important;
+        border-bottom: 1.5pt solid #000000 !important;
+        font-family: "Times New Roman", Times, serif !important;
+      }
+      .academic-table th {
+        background-color: transparent !important;
+        color: #000000 !important;
+        border-top: none !important;
+        border-left: none !important;
+        border-right: none !important;
+        border-bottom: 1pt solid #000000 !important;
+        text-transform: none !important;
+      }
+      .academic-table td {
+        background-color: transparent !important;
+        color: #000000 !important;
+        border: none !important;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .toast-enter {
+      animation: fadeInUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Barra Superior Institucional UNASAM -->
+  <header class="bg-gradient-to-r from-[#0b4f8a] via-[#1e3a8a] to-[#0b4f8a] text-white shadow-lg sticky top-0 z-30 no-print border-b-2 border-[#bae6fd]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="bg-[#e0f2fe] text-[#0b4f8a] p-2.5 rounded-xl shadow-md border border-white/60 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">Generador OPH · Tituladora · Tablas Claves</h1>
+              <span class="bg-[#fce7f3] text-[#1e3a8a] border border-[#fbcfe8] text-xs font-bold px-2.5 py-0.5 rounded-full">Administración — UNASAM</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#e0f2fe]">Escuela Profesional de Administración — UNASAM | Título, Matriz POH, Tabla OV, Matriz de Consistencia y Anexo Cuestionario</p>
+          </div>
+        </div>
+
+        <!-- Botones de Almacenamiento y Exportación -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="saveCaseToStorage()" class="inline-flex items-center gap-1 bg-white/15 hover:bg-white/25 text-white border border-white/30 px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+            Guardar Proyecto
+          </button>
+          <select id="savedCasesSelect" onchange="loadCaseFromStorage(this.value)" class="rounded-xl border border-[#bae6fd]/50 bg-[#083358] text-white px-2.5 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#bae6fd] cursor-pointer">
+            <option value="">Mis proyectos (0)</option>
+          </select>
+          <button type="button" onclick="resetAllData()" class="inline-flex items-center gap-1 bg-rose-500/25 hover:bg-rose-500/40 text-rose-100 border border-rose-300/30 px-2.5 py-2 rounded-xl text-xs font-medium transition cursor-pointer">
+            Limpiar Todo
+          </button>
+          <button type="button" onclick="exportToWord()" class="inline-flex items-center gap-1.5 bg-[#bae6fd] hover:bg-white text-[#0b4f8a] px-3 py-2 rounded-xl text-xs font-extrabold shadow-sm transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Word APA (.doc)
+          </button>
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 bg-white text-[#0b4f8a] hover:bg-[#e0f2fe] px-3 py-2 rounded-xl text-xs font-bold shadow-sm transition cursor-pointer">
+            Imprimir / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Navegación por Pestañas (Cuestionario ubicado al final como Anexo) -->
+      <nav class="flex items-center gap-2 mt-4 overflow-x-auto pb-1">
+        <button type="button" onclick="switchTab('all')" id="tab-all" class="tab-btn active-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#e0f2fe] text-[#0b4f8a] shadow-sm whitespace-nowrap cursor-pointer transition">
+          Vista Completa Todo-en-Uno
+        </button>
+        <button type="button" onclick="switchTab('titulo')" id="tab-titulo" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/10 text-[#e0f2fe] hover:bg-white/20 whitespace-nowrap cursor-pointer transition">
+          1. Tituladora y Datos
+        </button>
+        <button type="button" onclick="switchTab('poh')" id="tab-poh" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/10 text-[#e0f2fe] hover:bg-white/20 whitespace-nowrap cursor-pointer transition">
+          2. Matriz POH (General y Específicos)
+        </button>
+        <button type="button" onclick="switchTab('ov')" id="tab-ov" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/10 text-[#e0f2fe] hover:bg-white/20 whitespace-nowrap cursor-pointer transition">
+          3. Tabla OV
+        </button>
+        <button type="button" onclick="switchTab('matriz')" id="tab-matriz" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/10 text-[#e0f2fe] hover:bg-white/20 whitespace-nowrap cursor-pointer transition">
+          4. Matriz de Consistencia
+        </button>
+        <button type="button" onclick="switchTab('anexo')" id="tab-anexo" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/10 text-[#e0f2fe] hover:bg-white/20 whitespace-nowrap cursor-pointer transition">
+          Anexo. Cuestionario Likert (1–5)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 1: TITULADORA Y PARÁMETROS METODOLÓGICOS                       -->
+    <!-- ===================================================================== -->
+    <section id="section-titulo" class="module-section print-section bg-white rounded-2xl shadow-sm border border-[#bae6fd] overflow-hidden">
+      <div class="bg-gradient-to-r from-[#e0f2fe] to-[#fce7f3] border-b border-[#bae6fd] px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0b4f8a]">Módulo 1 · Estructura Metodológica UNASAM</span>
+          <h2 class="text-lg font-bold text-[#1e3a8a]">Tituladora y Datos Generales de Investigación</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span id="badgeAutor" class="bg-[#0b4f8a] text-white text-[11px] font-bold px-2.5 py-1 rounded-full">Hernández Sampieri</span>
+          <span id="badgeNivel" class="bg-[#1e3a8a] text-white text-[11px] font-bold px-2.5 py-1 rounded-full">Nivel Correlacional</span>
+          <span id="badgeRubro" class="bg-white text-[#0b4f8a] border border-[#0b4f8a]/30 text-[11px] font-bold px-2.5 py-1 rounded-full">Sin rubro</span>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 no-print">
+          <!-- Autor Metodológico -->
+          <div>
+            <label for="autor" class="block text-xs font-bold text-[#0b4f8a] uppercase mb-1">Autor Metodológico y Enfoque</label>
+            <select id="autor" onchange="updateAll()" class="w-full rounded-xl border border-[#bae6fd] bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b4f8a]">
+              <option value="sampieri">Hernández Sampieri (Enfoque sistemático y rutas)</option>
+              <option value="vara">Arístides Vara-Horna (Enfoque práctico y coherencia)</option>
+              <option value="villanueva">Luis Villanueva — Docente UNASAM (Enfoque aplicado)</option>
+            </select>
+          </div>
+
+          <!-- Nivel de Investigación -->
+          <div>
+            <label for="nivel" class="block text-xs font-bold text-[#0b4f8a] uppercase mb-1">Nivel / Alcance (TinvAlcance)</label>
+            <select id="nivel" onchange="updateAll()" class="w-full rounded-xl border border-[#bae6fd] bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b4f8a]">
+              <option value="correlacional">Nivel Correlacional</option>
+              <option value="explicativo">Nivel Explicativo</option>
+            </select>
+          </div>
+
+          <!-- Formato de Redacción Automático al seleccionar el Nivel -->
+          <div>
+            <span class="block text-xs font-bold text-[#0b4f8a] uppercase mb-1">Formato de Redacción (Automático)</span>
+            <div id="formato-auto-display" class="w-full rounded-xl border border-[#bae6fd] bg-[#e0f2fe]/50 px-3 py-2 text-sm font-semibold text-[#0b4f8a]">
+              Relación directa (Nivel Correlacional)
+            </div>
+          </div>
+
+          <!-- Variable 1 -->
+          <div>
+            <label for="var1" class="block text-xs font-bold text-[#0b4f8a] uppercase mb-1">Variable 1 (V1)</label>
+            <input type="text" id="var1" oninput="updateAll()" placeholder="Ej. capacidad digital" class="w-full rounded-xl border border-[#bae6fd] bg-[#e0f2fe]/30 px-3 py-2 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0b4f8a]" />
+          </div>
+
+          <!-- Variable 2 -->
+          <div>
+            <label for="var2" class="block text-xs font-bold text-[#1e3a8a] uppercase mb-1">Variable 2 (V2)</label>
+            <input type="text" id="var2" oninput="updateAll()" placeholder="Ej. productividad laboral" class="w-full rounded-xl border border-[#fbcfe8] bg-[#fce7f3]/30 px-3 py-2 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]" />
+          </div>
+
+          <!-- Rubro / Sector -->
+          <div>
+            <label for="rubro" class="block text-xs font-bold text-[#0b4f8a] uppercase mb-1">Rubro / Sector</label>
+            <input type="text" id="rubro" oninput="updateAll()" placeholder="Ej. Sector Público / Educación Superior" class="w-full rounded-xl border border-[#bae6fd] bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b4f8a]" />
+          </div>
+
+          <!-- Institución / Organización -->
+          <div>
+            <label for="org" class="block text-xs font-bold text-[#0b4f8a] uppercase mb-1">Organización / Empresa / Institución</label>
+            <input type="text" id="org" oninput="updateAll()" placeholder="Ej. Universidad Nacional Santiago Antúnez de Mayolo" class="w-full rounded-xl border border-[#bae6fd] bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b4f8a]" />
+          </div>
+
+          <!-- Población -->
+          <div>
+            <label for="poblacion" class="block text-xs font-bold text-[#0b4f8a] uppercase mb-1">Población / Unidad de Análisis</label>
+            <input type="text" id="poblacion" oninput="updateAll()" placeholder="Ej. los trabajadores administrativos" class="w-full rounded-xl border border-[#bae6fd] bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b4f8a]" />
+          </div>
+
+          <!-- Lugar y Año -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="col-span-2">
+              <label for="lugar" class="block text-xs font-bold text-[#0b4f8a] uppercase mb-1">Lugar</label>
+              <input type="text" id="lugar" oninput="updateAll()" placeholder="Ej. Huaraz" class="w-full rounded-xl border border-[#bae6fd] bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b4f8a]" />
+            </div>
+            <div>
+              <label for="anio" class="block text-xs font-bold text-[#0b4f8a] uppercase mb-1">Año</label>
+              <input type="text" id="anio" oninput="updateAll()" placeholder="2026" class="w-full rounded-xl border border-[#bae6fd] bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b4f8a]" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Advertencia si faltan campos -->
+        <div id="warningBox" class="hidden bg-amber-50 border-l-4 border-amber-500 p-3 rounded-xl text-xs sm:text-sm text-amber-900 font-medium no-print">
+          ⚠️ Completa todos los campos (V1, V2, Rubro, Institución, Población, Lugar y Año) para consolidar la matriz completa.
+        </div>
+
+        <!-- Enfoque del autor -->
+        <div id="infoAutor" class="bg-[#e0f2fe]/60 border-l-4 border-[#0b4f8a] p-3.5 rounded-xl text-xs sm:text-sm text-[#1e3a8a] no-print"></div>
+
+        <!-- Caja de Título Generado -->
+        <div class="bg-gradient-to-r from-[#0b4f8a] to-[#1e3a8a] text-white p-5 rounded-2xl shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#bae6fd]">Título Propuesto (Editable)</span>
+              <span id="wordCountBadge" class="text-xs bg-emerald-400/30 text-emerald-100 border border-emerald-300/40 px-2.5 py-0.5 rounded-full">0 palabras</span>
+              <span id="badgeRuleGeo" class="text-xs bg-white/15 text-[#e0f2fe] px-2.5 py-0.5 rounded-full">Delimitación geográfica</span>
+            </div>
+            <div class="flex items-center gap-2 no-print">
+              <button type="button" onclick="state.isTitleManuallyEdited = false; updateAll(false); showToast('Título regenerado automáticamente.');" class="text-xs bg-white/15 hover:bg-white/25 text-white px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer">
+                Regenerar
+              </button>
+              <button type="button" onclick="copySectionText('titulo-output', 'Título copiado al portapapeles.')" class="text-xs bg-[#bae6fd] hover:bg-white text-[#0b4f8a] px-3 py-1 rounded-lg font-bold transition cursor-pointer">
+                Copiar Título
+              </button>
+            </div>
+          </div>
+          <div id="titulo-output" contenteditable="true" oninput="syncTitleEdit()" class="text-base sm:text-lg font-bold leading-snug bg-white/10 border border-white/20 rounded-xl p-3.5 focus:bg-white focus:text-[#0b4f8a] focus:outline-none transition"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 2: MATRIZ POH (PROBLEMAS, OBJETIVOS E HIPÓTESIS)               -->
+    <!-- ===================================================================== -->
+    <section id="section-poh" class="module-section print-section bg-white rounded-2xl shadow-sm border border-[#bae6fd] overflow-hidden">
+      <div class="bg-gradient-to-r from-[#e0f2fe] to-[#fce7f3] border-b border-[#bae6fd] px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0b4f8a]">Módulo 2 · Coherencia Metodológica</span>
+          <h2 class="text-lg font-bold text-[#1e3a8a]">Matriz POH: Problemas, Objetivos e Hipótesis</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <select id="cruceMode" onchange="updateAll()" class="rounded-xl border border-[#0b4f8a]/30 bg-white px-3 py-1.5 text-xs font-bold text-[#0b4f8a] focus:outline-none">
+            <option value="dimV1_vs_V2">Específicos: Dimensiones de V1 con V2</option>
+            <option value="V1_vs_dimV2">Específicos: V1 con Dimensiones de V2</option>
+          </select>
+          <button type="button" onclick="copiarOPH()" class="bg-[#0b4f8a] hover:bg-[#1e3a8a] text-white px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">
+            Copiar POH
+          </button>
+          <button type="button" onclick="copyTableHTML('poh-table', 'Matriz POH')" class="bg-white hover:bg-[#e0f2fe] text-[#0b4f8a] border border-[#0b4f8a]/30 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">
+            Copiar Tabla APA
+          </button>
+          <button type="button" onclick="descargarOPH()" class="bg-white hover:bg-[#e0f2fe] text-[#0b4f8a] border border-[#0b4f8a]/30 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">
+            Descargar (.txt)
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- Editores rápidos de Dimensiones -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#f8fafc] p-4 rounded-2xl border border-[#bae6fd] no-print">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span id="label-v1-dims" class="text-xs font-extrabold text-[#0b4f8a] uppercase">Dimensiones de Variable 1</span>
+              <button type="button" onclick="addDimension('v1')" class="text-xs bg-[#e0f2fe] hover:bg-[#bae6fd] text-[#0b4f8a] font-bold px-2.5 py-1 rounded-lg transition cursor-pointer">
+                + Añadir Dimensión V1
+              </button>
+            </div>
+            <div id="v1-dimensions-list" class="space-y-2"></div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span id="label-v2-dims" class="text-xs font-extrabold text-[#1e3a8a] uppercase">Dimensiones de Variable 2</span>
+              <button type="button" onclick="addDimension('v2')" class="text-xs bg-[#fce7f3] hover:bg-[#fbcfe8] text-[#1e3a8a] font-bold px-2.5 py-1 rounded-lg transition cursor-pointer">
+                + Añadir Dimensión V2
+              </button>
+            </div>
+            <div id="v2-dimensions-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Tabla POH -->
+        <div class="overflow-x-auto rounded-xl border border-[#bae6fd]">
+          <table class="academic-table" id="poh-table">
+            <thead>
+              <tr>
+                <th class="w-[10%]">Nivel</th>
+                <th class="w-[30%]">Problemas</th>
+                <th class="w-[30%]">Objetivos</th>
+                <th class="w-[30%]">Hipótesis</th>
+              </tr>
+            </thead>
+            <tbody id="poh-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 3: TABLA DE OPERACIONALIZACIÓN DE VARIABLES (OV - REGLA 5 ÍTEMS) -->
+    <!-- ===================================================================== -->
+    <section id="section-ov" class="module-section print-section bg-white rounded-2xl shadow-sm border border-[#bae6fd] overflow-hidden">
+      <div class="bg-gradient-to-r from-[#e0f2fe] to-[#fce7f3] border-b border-[#bae6fd] px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0b4f8a]">Módulo 3 · Operacionalización Académica (Máx. 5 Ítems por Variable)</span>
+          <h2 class="text-lg font-bold text-[#1e3a8a]">Tabla de Operacionalización de Variables (OV)</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <span id="badge-v1-items" class="bg-[#0b4f8a] text-white px-2.5 py-1 rounded-full text-xs font-bold">V1: 5 / 5 ítems</span>
+          <span id="badge-v2-items" class="bg-[#1e3a8a] text-white px-2.5 py-1 rounded-full text-xs font-bold">V2: 5 / 5 ítems</span>
+          <button type="button" onclick="distributeFiveItemsAll()" class="inline-flex items-center gap-1.5 bg-[#0b4f8a] hover:bg-[#1e3a8a] text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow-xs transition cursor-pointer">
+            Distribuir 5 ítems
+          </button>
+          <button type="button" onclick="copyTableHTML('ov-table', 'Tabla de Operacionalización de Variables')" class="inline-flex items-center gap-1.5 bg-white hover:bg-[#e0f2fe] text-[#0b4f8a] border border-[#0b4f8a]/30 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">
+            Copiar Tabla OV (APA)
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div id="items-warning-box" class="hidden bg-rose-50 border-l-4 border-rose-600 p-3.5 rounded-xl text-xs sm:text-sm text-rose-900 font-medium no-print">
+          ⚠️ Regla del docente: Cada variable debe contener estrictamente <strong>5 ítems</strong> (Ítem 1 al Ítem 5). Usa <strong>"Distribuir 5 ítems"</strong> o ajusta los ítems excedentes.
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-[#1e3a8a] bg-[#e0f2fe]/60 border border-[#bae6fd] rounded-xl px-4 py-2.5 no-print">
+          <span>
+            Edita directamente cualquier celda. En <strong>Ítems (Máx. 5)</strong> puedes ingresar los ítems separados por coma o salto de línea (ej. <em>Ítem 1, Ítem 2</em>) respetando el límite de <strong>5 ítems por variable</strong>.
+          </span>
+          <span class="font-bold text-[#0b4f8a] shrink-0">Sincronizado con POH, Matriz y Anexo</span>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-[#bae6fd]">
+          <table class="academic-table" id="ov-table">
+            <thead>
+              <tr>
+                <th class="w-[14%]">Variables</th>
+                <th class="w-[26%]">Definición</th>
+                <th class="w-[16%]">Dimensiones</th>
+                <th class="w-[22%]">Indicadores</th>
+                <th class="w-[12%]">Ítems (Máx. 5)</th>
+                <th class="w-[10%]">Escala</th>
+              </tr>
+            </thead>
+            <tbody id="ov-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÓDULO 4: TABLA DE MATRIZ DE CONSISTENCIA (SIN COLUMNA TÍTULO)        -->
+    <!-- ===================================================================== -->
+    <section id="section-matriz" class="module-section print-section bg-white rounded-2xl shadow-sm border border-[#bae6fd] overflow-hidden">
+      <div class="bg-gradient-to-r from-[#e0f2fe] to-[#fce7f3] border-b border-[#bae6fd] px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0b4f8a]">Módulo 4 · Síntesis Metodológica Integral</span>
+          <h2 class="text-lg font-bold text-[#1e3a8a]">Tabla de Matriz de Consistencia</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button type="button" onclick="copyTableHTML('matriz-table', 'Matriz de Consistencia')" class="inline-flex items-center gap-1.5 bg-white hover:bg-[#e0f2fe] text-[#0b4f8a] border border-[#0b4f8a]/30 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">
+            Copiar Tabla APA
+          </button>
+          <button type="button" onclick="exportToWord()" class="inline-flex items-center gap-1.5 bg-[#0b4f8a] hover:bg-[#1e3a8a] text-white px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">
+            Descargar Word APA (.doc)
+          </button>
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 bg-[#fce7f3] hover:bg-[#fbcfe8] text-[#1e3a8a] border border-[#fbcfe8] px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">
+            Imprimir / PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="overflow-x-auto rounded-xl border border-[#bae6fd]">
+          <table class="academic-table" id="matriz-table">
+            <thead>
+              <tr>
+                <th class="w-[23%]">Problemas (General y Específicos)</th>
+                <th class="w-[23%]">Objetivos (General y Específicos)</th>
+                <th class="w-[23%]">Hipótesis (General y Específicas)</th>
+                <th class="w-[15%]">Variables y Dimensiones</th>
+                <th class="w-[16%]">Metodología</th>
+              </tr>
+            </thead>
+            <tbody id="matriz-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ANEXO: CUESTIONARIO VISUAL LIKERT (1–5) + INVERSIÓN DE PUNTAJES      -->
+    <!-- ===================================================================== -->
+    <section id="section-anexo" class="module-section print-section bg-white rounded-2xl shadow-sm border border-[#bae6fd] overflow-hidden">
+      <div class="bg-gradient-to-r from-[#e0f2fe] to-[#fce7f3] border-b border-[#bae6fd] px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0b4f8a]">Anexo del Documento · Instrumento de Recolección de Datos</span>
+          <h2 class="text-lg font-bold text-[#1e3a8a]">Anexo: Cuestionario con Escala Likert (1–5) e Inversión de Puntajes</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button type="button" onclick="syncQuestionsFromOV(false)" class="bg-[#0b4f8a] hover:bg-[#1e3a8a] text-white px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">
+            Sincronizar desde Tabla OV
+          </button>
+          <button type="button" onclick="applySampleScores4545()" class="bg-[#fce7f3] hover:bg-[#fbcfe8] text-[#1e3a8a] border border-[#fbcfe8] px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">
+            Probar ejemplo (4, 5, 4, 5...)
+          </button>
+          <button type="button" onclick="copySectionText('anexo-instrument-sheet', 'Cuestionario del Anexo copiado al portapapeles.')" class="bg-white hover:bg-[#e0f2fe] text-[#0b4f8a] border border-[#0b4f8a]/30 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">
+            Copiar Cuestionario
+          </button>
+          <button type="button" onclick="exportToWord()" class="bg-[#bae6fd] hover:bg-white text-[#0b4f8a] px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">
+            Exportar Todo a Word (.doc)
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <!-- Controles del Anexo (Confidencialidad, Tipo de Escala, Imágenes JPG y Regla de Inversión) -->
+        <div class="bg-[#f8fafc] border border-[#bae6fd] rounded-2xl p-4 space-y-4 no-print">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label for="anexo-scale-preset" class="block text-xs font-bold text-[#0b4f8a] uppercase mb-1">Etiquetas de Escala Likert (1 al 5)</label>
+              <select id="anexo-scale-preset" onchange="updateScalePreset(this.value)" class="w-full rounded-xl border border-[#bae6fd] bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b4f8a]">
+                <option value="acuerdo">1: Totalmente en desacuerdo · 5: Totalmente de acuerdo</option>
+                <option value="frecuencia">1: Nunca · 5: Siempre</option>
+                <option value="satisfaccion">1: Muy insatisfecho · 5: Muy satisfecho</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="anexo-conf-law" class="block text-xs font-bold text-[#0b4f8a] uppercase mb-1">Base Legal de Confidencialidad</label>
+              <input type="text" id="anexo-conf-law" oninput="updateAnexoMeta()" placeholder="Ej. Decreto Legislativo N.° 604 y Ley N.° 29733" class="w-full rounded-xl border border-[#bae6fd] bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b4f8a]" />
+            </div>
+
+            <div class="bg-[#e0f2fe]/70 border border-[#bae6fd] rounded-xl p-3 flex flex-col justify-center">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-[#0b4f8a] uppercase">Inversión Automática (6 − X)</span>
+                <label class="inline-flex items-center gap-1.5 text-xs font-bold text-[#1e3a8a] cursor-pointer">
+                  <input type="checkbox" id="anexo-auto-invert-all" checked onchange="toggleAutoInvertAll(this.checked)" class="rounded text-[#0b4f8a]" />
+                  <span>Activa en todos</span>
+                </label>
+              </div>
+              <span class="text-xs text-[#1e3a8a] mt-0.5 font-mono">Invertido = (5 + 1) − Original = 6 − X</span>
+              <span class="text-[11px] text-slate-600 mt-0.5">Al marcar <strong>4, 5, 4, 5</strong> se invierte solo a <strong>2, 1, 2, 1</strong>.</span>
+            </div>
+          </div>
+
+          <!-- Carga de Imágenes JPG / PNG para los 5 niveles de Likert -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold text-[#0b4f8a] uppercase">Imágenes Visuales (.JPG / .PNG) para Escala Likert (1 a 5)</span>
+              <button type="button" onclick="clearLikertImages()" class="text-xs text-rose-700 hover:underline font-semibold cursor-pointer">
+                Restablecer íconos por defecto
+              </button>
+            </div>
+            <div id="likert-image-uploaders" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Hoja Oficial del Anexo (Estilo UNASAM) -->
+        <div id="anexo-instrument-sheet" class="bg-white border-2 border-[#0b4f8a]/30 rounded-2xl p-5 sm:p-8 space-y-6 shadow-xs">
+          <!-- Encabezado Institucional UNASAM -->
+          <div class="text-center border-b-2 border-[#0b4f8a] pb-4 space-y-1">
+            <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#0b4f8a]">Universidad Nacional Santiago Antúnez de Mayolo</p>
+            <p class="text-xs sm:text-sm font-bold text-[#1e3a8a]">Facultad de Administración y Turismo — Escuela Profesional de Administración</p>
+            <h3 id="anexo-title-display" class="text-base sm:text-lg font-extrabold text-slate-900 pt-2">
+              ANEXO: CUESTIONARIO SOBRE LAS VARIABLES DE ESTUDIO
+            </h3>
+            <p id="anexo-confidentiality-banner" contenteditable="true" oninput="syncConfidentialityEdit()" class="text-xs sm:text-sm italic font-semibold text-[#0b4f8a] bg-[#e0f2fe]/50 rounded-lg px-3 py-1.5 inline-block mt-1 focus:bg-white focus:outline-none">
+              Cuestionario confidencial y anónimo amparado en el Decreto Legislativo N.° 604 (Secreto Estadístico) y la Ley N.° 29733 (Protección de Datos Personales).
+            </p>
+          </div>
+
+          <!-- Presentación e Instrucciones -->
+          <div class="space-y-1.5 text-xs sm:text-sm text-slate-800 bg-[#fffafd] border border-[#fbcfe8] rounded-xl p-4">
+            <p class="font-bold text-[#1e3a8a]">Presentación e Instrucciones:</p>
+            <p id="anexo-instructions-text" contenteditable="true" oninput="syncInstructionsEdit()" class="leading-relaxed focus:bg-white focus:outline-none">
+              Estimado(a) participante, estamos realizando una investigación académica en la UNASAM. Marque con un aspa (X) o seleccione la alternativa que mejor refleje su percepción en la escala del 1 al 5. No existen respuestas correctas ni incorrectas; toda la información será tratada con estricta confidencialidad y fines exclusivamente académicos.
+            </p>
+          </div>
+
+          <!-- I. Datos Sociodemográficos -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between border-b border-[#bae6fd] pb-1">
+              <h4 class="text-sm font-extrabold uppercase text-[#0b4f8a]">I. Datos Sociodemográficos</h4>
+              <button type="button" onclick="addDemographicField()" class="no-print text-xs bg-[#e0f2fe] hover:bg-[#bae6fd] text-[#0b4f8a] font-bold px-2.5 py-1 rounded-lg transition cursor-pointer">
+                + Añadir dato demográfico
+              </button>
+            </div>
+            <div id="demographic-fields-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Leyenda Visual de Escala Likert (1 al 5) con soporte de Imágenes JPG -->
+          <div class="space-y-2">
+            <h4 class="text-sm font-extrabold uppercase text-[#0b4f8a] border-b border-[#bae6fd] pb-1">II. Datos de Estudio — Escala Valorativa Likert (1 al 5)</h4>
+            <div id="likert-legend-cards" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-1"></div>
+          </div>
+
+          <!-- Tabla de Ítems del Cuestionario con Opción de Inversión y Cálculo Automático -->
+          <div class="overflow-x-auto rounded-xl border border-[#bae6fd]">
+            <table class="academic-table" id="anexo-questions-table">
+              <thead>
+                <tr>
+                  <th class="w-[7%]">Ítem</th>
+                  <th class="w-[18%]">Variable / Dimensión / Indicador</th>
+                  <th class="w-[33%]">Enunciado del Ítem (Editable)</th>
+                  <th class="w-[24%]">Escala Likert (1–5)</th>
+                  <th class="w-[18%] no-print">Inversión (6 − X)</th>
+                </tr>
+              </thead>
+              <tbody id="anexo-questions-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Resumen de Puntajes Originales vs. Invertidos para Análisis (Ej. JASP) -->
+          <div id="inversion-summary-box" class="bg-[#f0f9ff] border border-[#bae6fd] rounded-xl p-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase text-[#0b4f8a]">Control de Puntajes Originales e Invertidos (Para Análisis en JASP)</span>
+              <span id="inversion-stats-badge" class="text-xs bg-[#0b4f8a] text-white px-3 py-0.5 rounded-full font-bold">0 ítems invertidos</span>
+            </div>
+            <p id="inversion-summary-detail" class="text-xs text-slate-700 leading-relaxed">
+              Marca o selecciona valores en cualquier pregunta (o haz clic en <strong>"Probar ejemplo (4, 5, 4, 5...)"</strong>) y activa <strong>"Invertir (R)"</strong> en los ítems que desees revertir para ver cómo cambian de 4, 5, 4, 5 a 2, 1, 2, 1.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página institucional UNASAM -->
+  <footer class="bg-white/95 border-t border-[#bae6fd] py-5 px-4 text-center text-xs sm:text-sm text-[#1e3a8a] no-print">
+    <p class="font-semibold">
+      Hecho por NA (Yesenia Rosalinda Abarca Poma) — Escuela Profesional de Administración, UNASAM.
+    </p>
+    <p class="text-slate-600 mt-1">
+      Repositorio GitHub: <code class="bg-[#e0f2fe] text-[#0b4f8a] px-2 py-0.5 rounded font-mono font-semibold">OPH_proyecto</code> | Huaraz, 2026.
+    </p>
+  </footer>
+
+  <!-- Notificación Toast Flotante -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /**
+     * PERFILES DE AUTORES METODOLÓGICOS (UNASAM)
+     */
+    const perfilesAutores = {
+      sampieri: {
+        nombre: "Hernández Sampieri",
+        enfoque: "Visión de Hernández Sampieri: Concibe la investigación como un proceso sistemático, crítico y empírico articulado a través de rutas metodológicas y alcances definidos. Conectores sugeridos: En ese sentido, de manera que, en consecuencia, a partir de lo cual.",
+        conectorObj: "En ese sentido, el objetivo general es",
+        conectorObjEsp: "En ese sentido, el objetivo específico es",
+        conectorHip: "En consecuencia, se plantea que"
+      },
+      vara: {
+        nombre: "Arístides Vara-Horna",
+        enfoque: "Visión de Arístides Vara-Horna: Enfatiza el rigor lógico, la viabilidad y la coherencia interna entre problema, objetivos e hipótesis para responder a vacíos o necesidades reales. Conectores sugeridos: Por lo tanto, en tal sentido, con la finalidad de, asimismo.",
+        conectorObj: "En tal sentido, con la finalidad de orientar el estudio, se propone",
+        conectorObjEsp: "En tal sentido, se propone",
+        conectorHip: "Por lo tanto, se sostiene que"
+      },
+      villanueva: {
+        nombre: "Luis Villanueva (Docente UNASAM)",
+        enfoque: "Visión de Luis Villanueva (UNASAM): Orienta la investigación administrativa hacia el análisis riguroso del contexto organizacional y sectorial, cuidando la precisión conceptual y la aplicación práctica en las instituciones. Conectores sugeridos: De ahí que, en concordancia con ello, de este modo, por consiguiente.",
+        conectorObj: "En concordancia con ello, el estudio busca",
+        conectorObjEsp: "En concordancia con ello, se busca",
+        conectorHip: "De ahí que se formule que"
+      }
+    };
+
+    const SCALE_PRESETS = {
+      acuerdo: [
+        { value: 1, label: "Totalmente en desacuerdo", emoji: "😠" },
+        { value: 2, label: "En desacuerdo", emoji: "🙁" },
+        { value: 3, label: "Ni de acuerdo ni en desacuerdo", emoji: "😐" },
+        { value: 4, label: "De acuerdo", emoji: "🙂" },
+        { value: 5, label: "Totalmente de acuerdo", emoji: "😄" }
+      ],
+      frecuencia: [
+        { value: 1, label: "Nunca", emoji: "😠" },
+        { value: 2, label: "Casi nunca", emoji: "🙁" },
+        { value: 3, label: "A veces", emoji: "😐" },
+        { value: 4, label: "Casi siempre", emoji: "🙂" },
+        { value: 5, label: "Siempre", emoji: "😄" }
+      ],
+      satisfaccion: [
+        { value: 1, label: "Muy insatisfecho", emoji: "😠" },
+        { value: 2, label: "Insatisfecho", emoji: "🙁" },
+        { value: 3, label: "Neutral", emoji: "😐" },
+        { value: 4, label: "Satisfecho", emoji: "🙂" },
+        { value: 5, label: "Muy satisfecho", emoji: "😄" }
+      ]
+    };
+
+    const STORAGE_KEY = 'unasam_oph_proyectos_v4';
+
+    /**
+     * GENERADOR DE ESTADO LIMPIO (SIN CASOS PRECARGADOS, CON 5 ÍTEMS ESTRICTOS POR VARIABLE Y ANEXO CUESTIONARIO)
+     */
+    function createCleanState() {
+      const clean = {
+        autor: 'sampieri',
+        nivel: 'correlacional',
+        rubro: '',
+        org: '',
+        v1: '',
+        v2: '',
+        poblacion: '',
+        lugar: '',
+        anio: '2026',
+        customTitle: '',
+        isTitleManuallyEdited: false,
+        cruceMode: 'dimV1_vs_V2',
+        v1Definicion: '',
+        v2Definicion: '',
+        v1Dimensions: [
+          { name: '', indicators: [], items: [], scale: 'Ordinal (Likert)' },
+          { name: '', indicators: [], items: [], scale: 'Ordinal (Likert)' },
+          { name: '', indicators: [], items: [], scale: 'Ordinal (Likert)' }
+        ],
+        v2Dimensions: [
+          { name: '', indicators: [], items: [], scale: 'Ordinal (Likert)' },
+          { name: '', indicators: [], items: [], scale: 'Ordinal (Likert)' },
+          { name: '', indicators: [], items: [], scale: 'Ordinal (Likert)' }
+        ],
+        metodologia: {
+          enfoque: 'Cuantitativo',
+          tipo: 'Aplicada',
+          diseno: 'No experimental, transversal - correlacional',
+          tecnica: 'Encuesta',
+          instrumento: 'Cuestionario estructurado (5 ítems por variable)'
+        },
+        anexo: {
+          scalePreset: 'acuerdo',
+          autoInvertAll: true,
+          confLaw: 'Decreto Legislativo N.° 604 (Secreto Estadístico) y Ley N.° 29733',
+          confidentialityText: 'Cuestionario confidencial y anónimo amparado en el Decreto Legislativo N.° 604 (Secreto Estadístico) y la Ley N.° 29733 (Protección de Datos Personales).',
+          instructionsText: 'Estimado(a) participante, estamos realizando una investigación académica en la UNASAM. Marque con un aspa (X) o seleccione la alternativa que mejor refleje su percepción en la escala del 1 al 5. No existen respuestas correctas ni incorrectas; toda la información será tratada con estricta confidencialidad y fines exclusivamente académicos.',
+          likertImages: [null, null, null, null, null],
+          demographics: [
+            { label: 'Sexo', options: ['Femenino', 'Masculino'] },
+            { label: 'Edad / Antigüedad', options: ['18 a 25 años', '26 a 35 años', '36 a 45 años', '46 años a más'] }
+          ],
+          questions: [],
+          customTexts: {}
+        }
+      };
+      distributeFiveItemsOnArray(clean.v1Dimensions);
+      distributeFiveItemsOnArray(clean.v2Dimensions);
+      buildQuestionsFromState(clean, false);
+      return clean;
+    }
+
+    let state = createCleanState();
+
+    /**
+     * Distribuye estrictamente Ítem 1, Ítem 2, Ítem 3, Ítem 4 e Ítem 5 entre las dimensiones de una variable
+     */
+    function distributeFiveItemsOnArray(dimsArray) {
+      const count = dimsArray.length;
+      if (count === 0) return;
+
+      dimsArray.forEach(d => { d.items = []; });
+
+      for (let i = 0; i < 5; i++) {
+        const targetIdx = Math.min(Math.floor((i * count) / 5), count - 1);
+        dimsArray[targetIdx].items.push(`Ítem ${i + 1}`);
+      }
+    }
+
+    function distributeFiveItemsAll(silent = false) {
+      distributeFiveItemsOnArray(state.v1Dimensions);
+      distributeFiveItemsOnArray(state.v2Dimensions);
+      buildQuestionsFromState(state, true);
+      renderOVTable();
+      renderAnexoSection();
+      if (!silent) {
+        showToast('Se distribuyeron exactamente 5 ítems (Ítem 1 al Ítem 5) por cada variable.');
+      }
+    }
+
+    function parseItemsList(rawText) {
+      if (!rawText) return [];
+      const parts = rawText
+        .split(/[\n,;]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      return parts.slice(0, 5);
+    }
+
+    function countVariableItems(dimsArray) {
+      return dimsArray.reduce((sum, d) => sum + (Array.isArray(d.items) ? d.items.length : 0), 0);
+    }
+
+    /**
+     * Construye los 10 ítems del Anexo Cuestionario (5 de V1 + 5 de V2) alineados con OV
+     */
+    function buildQuestionsFromState(targetState, preserveUserChoices = true) {
+      const prevMap = {};
+      if (preserveUserChoices && Array.isArray(targetState.anexo?.questions)) {
+        targetState.anexo.questions.forEach(q => {
+          prevMap[q.id] = {
+            selectedValue: q.selectedValue ?? null,
+            inverted: Boolean(q.inverted),
+            text: q.text
+          };
+        });
+      }
+
+      const v1Label = (targetState.v1 || 'Variable 1').trim();
+      const v2Label = (targetState.v2 || 'Variable 2').trim();
+      const orgLabel = (targetState.org || 'la institución').trim();
+      const questions = [];
+
+      const groups = [
+        { varKey: 'V1', varName: v1Label, dims: targetState.v1Dimensions || [] },
+        { varKey: 'V2', varName: v2Label, dims: targetState.v2Dimensions || [] }
+      ];
+
+      groups.forEach(group => {
+        let itemCounter = 0;
+        group.dims.forEach((dim, dIdx) => {
+          const dimName = (dim.name || `Dimensión ${dIdx + 1}`).trim();
+          const indList = Array.isArray(dim.indicators) && dim.indicators.length > 0
+            ? dim.indicators.map(x => x.trim()).filter(Boolean)
+            : [`Indicador de ${dimName}`];
+
+          const items = Array.isArray(dim.items) ? dim.items : [];
+          items.forEach((itemLabel, idxInDim) => {
+            itemCounter += 1;
+            const id = `${group.varKey}-I${itemCounter}`;
+            const indName = indList[idxInDim % indList.length];
+            const defaultText = `En ${orgLabel}, respecto a ${dimName.toLowerCase()} (${indName.toLowerCase()}), se evidencia adecuadamente el aspecto correspondiente a ${group.varName.toLowerCase()} (${itemLabel}).`;
+
+            const prev = prevMap[id];
+            const finalText = (prev && prev.text && !prev.text.startsWith('En la institución, respecto a dimensión'))
+              ? prev.text
+              : defaultText;
+
+            questions.push({
+              id,
+              varKey: group.varKey,
+              varName: group.varName,
+              dimName,
+              indName,
+              itemLabel: itemLabel || `Ítem ${itemCounter}`,
+              text: finalText,
+              selectedValue: prev ? prev.selectedValue : null,
+              inverted: prev ? prev.inverted : Boolean(targetState.anexo?.autoInvertAll ?? true)
+            });
+          });
+        });
+
+        // Asegurar exactamente 5 ítems por variable incluso si se borró alguno
+        while (itemCounter < 5) {
+          itemCounter += 1;
+          const id = `${group.varKey}-I${itemCounter}`;
+          const prev = prevMap[id];
+          questions.push({
+            id,
+            varKey: group.varKey,
+            varName: group.varName,
+            dimName: `Dimensión ${group.varKey}`,
+            indName: `Indicador ${itemCounter}`,
+            itemLabel: `Ítem ${itemCounter}`,
+            text: prev?.text || `En ${orgLabel}, se cumple el criterio del ${group.varName.toLowerCase()} (Ítem ${itemCounter}).`,
+            selectedValue: prev ? prev.selectedValue : null,
+            inverted: prev ? prev.inverted : Boolean(targetState.anexo?.autoInvertAll ?? true)
+          });
+        }
+      });
+
+      targetState.anexo.questions = questions;
+    }
+
+    function syncQuestionsFromOV(silent = true) {
+      const prevMap = {};
+      state.anexo.questions.forEach(q => {
+        prevMap[q.id] = { selectedValue: q.selectedValue, inverted: q.inverted };
+      });
+      const orgLabel = (state.org || 'la institución').trim();
+      const v1Label = (state.v1 || 'Variable 1').trim();
+      const v2Label = (state.v2 || 'Variable 2').trim();
+      const nextQuestions = [];
+
+      [
+        { varKey: 'V1', varName: v1Label, dims: state.v1Dimensions },
+        { varKey: 'V2', varName: v2Label, dims: state.v2Dimensions }
+      ].forEach(group => {
+        let counter = 0;
+        group.dims.forEach((dim, dIdx) => {
+          const dimName = (dim.name || `Dimensión ${dIdx + 1}`).trim();
+          const indList = Array.isArray(dim.indicators) && dim.indicators.length > 0
+            ? dim.indicators.map(x => x.trim()).filter(Boolean)
+            : [`Indicador de ${dimName}`];
+          (dim.items || []).forEach((itemLabel, idx) => {
+            counter += 1;
+            const id = `${group.varKey}-I${counter}`;
+            const indName = indList[idx % indList.length];
+            nextQuestions.push({
+              id,
+              varKey: group.varKey,
+              varName: group.varName,
+              dimName,
+              indName,
+              itemLabel: itemLabel || `Ítem ${counter}`,
+              text: `En ${orgLabel}, respecto a ${dimName.toLowerCase()} (${indName.toLowerCase()}), se evidencia adecuadamente el aspecto correspondiente a ${group.varName.toLowerCase()} (${itemLabel}).`,
+              selectedValue: prevMap[id]?.selectedValue ?? null,
+              inverted: prevMap[id]?.inverted ?? Boolean(state.anexo?.autoInvertAll ?? true)
+            });
+          });
+        });
+        while (counter < 5) {
+          counter += 1;
+          const id = `${group.varKey}-I${counter}`;
+          nextQuestions.push({
+            id,
+            varKey: group.varKey,
+            varName: group.varName,
+            dimName: `Dimensión ${group.varKey}`,
+            indName: `Indicador ${counter}`,
+            itemLabel: `Ítem ${counter}`,
+            text: `En ${orgLabel}, se cumple el criterio del ${group.varName.toLowerCase()} (Ítem ${counter}).`,
+            selectedValue: prevMap[id]?.selectedValue ?? null,
+            inverted: prevMap[id]?.inverted ?? Boolean(state.anexo?.autoInvertAll ?? true)
+          });
+        }
+      });
+
+      state.anexo.questions = nextQuestions;
+      renderAnexoSection();
+      if (!silent) {
+        showToast('Preguntas del Anexo Cuestionario actualizadas desde la Tabla OV.');
+      }
+    }
+
+    /**
+     * UTILIDADES DE TEXTO Y FORMATO
+     */
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function capitalizeFirst(str) {
+      if (!str) return '';
+      const trimmed = str.trim();
+      return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+    }
+
+    function lowerFirst(str) {
+      if (!str) return '';
+      const trimmed = str.trim();
+      return trimmed.charAt(0).toLowerCase() + trimmed.slice(1);
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'toast-enter bg-[#0b4f8a] text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-semibold border border-[#bae6fd]';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 2800);
+    }
+
+    /**
+     * NAVEGACIÓN ENTRE PESTAÑAS
+     */
+    function switchTab(tabName) {
+      const sections = document.querySelectorAll('.module-section');
+      const tabs = document.querySelectorAll('.tab-btn');
+
+      tabs.forEach(btn => {
+        btn.classList.remove('active-tab', 'bg-[#e0f2fe]', 'text-[#0b4f8a]', 'font-bold', 'shadow-sm');
+        btn.classList.add('bg-white/10', 'text-[#e0f2fe]', 'font-medium');
+      });
+
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-white/10', 'text-[#e0f2fe]', 'font-medium');
+        activeBtn.classList.add('active-tab', 'bg-[#e0f2fe]', 'text-[#0b4f8a]', 'font-bold', 'shadow-sm');
+      }
+
+      if (tabName === 'all') {
+        sections.forEach(sec => sec.classList.remove('hidden'));
+      } else {
+        sections.forEach(sec => {
+          if (sec.id === `section-${tabName}`) {
+            sec.classList.remove('hidden');
+          } else {
+            sec.classList.add('hidden');
+          }
+        });
+      }
+    }
+
+    /**
+     * GENERACIÓN DE TÍTULO Y MATRIZ POH
+     */
+    function generateAutoTitle(s) {
+      const v1 = (s.v1 || '[Variable 1]').trim();
+      const v2 = (s.v2 || '[Variable 2]').trim();
+      const rubro = (s.rubro || '').trim();
+      const org = (s.org || '[Institución / Empresa]').trim();
+      const pob = (s.poblacion || '[Población]').trim();
+      const lugar = (s.lugar || '[Lugar]').trim();
+      const anio = (s.anio || '2026').trim();
+
+      const conectorNivel = s.nivel === 'explicativo'
+        ? `y su influencia en ${lowerFirst(v2)}`
+        : `y su relación con ${lowerFirst(v2)}`;
+
+      const rubroTexto = rubro ? ` del rubro ${rubro}` : '';
+      return `${capitalizeFirst(v1)} ${conectorNivel} en ${lowerFirst(pob)} de ${org}${rubroTexto}, ${lugar} - ${anio}`;
+    }
+
+    function syncTitleEdit() {
+      const el = document.getElementById('titulo-output');
+      if (!el) return;
+      state.customTitle = el.innerText.trim();
+      state.isTitleManuallyEdited = true;
+      updateWordCountBadge(state.customTitle);
+    }
+
+    function updateWordCountBadge(text) {
+      const badge = document.getElementById('wordCountBadge');
+      if (!badge) return;
+      const words = (text || '').trim().split(/\s+/).filter(Boolean);
+      badge.textContent = `${words.length} palabras`;
+    }
+
+    function buildPOHData(s) {
+      const perfil = perfilesAutores[s.autor] || perfilesAutores.sampieri;
+      const v1 = (s.v1 || '[Variable 1]').trim();
+      const v2 = (s.v2 || '[Variable 2]').trim();
+      const org = (s.org || '[Institución]').trim();
+      const pob = (s.poblacion || '[Población]').trim();
+      const lugar = (s.lugar || '[Lugar]').trim();
+      const anio = (s.anio || '2026').trim();
+
+      const esExplicativo = s.nivel === 'explicativo';
+      const nexoProblema = esExplicativo ? '¿De qué manera influye' : '¿Cómo se relaciona';
+      const verboObjetivoGeneral = esExplicativo ? 'Determinar la influencia de' : 'Determinar la relación entre';
+      const nexoHipotesis = esExplicativo ? 'influye significativa y directamente en' : 'se relaciona significativa y directamente con';
+
+      const general = {
+        problema: `${nexoProblema} ${lowerFirst(v1)} y ${lowerFirst(v2)} en ${lowerFirst(pob)} de ${org}, ${lugar} - ${anio}?`,
+        objetivo: `${perfil.conectorObj} ${lowerFirst(verboObjetivoGeneral)} ${lowerFirst(v1)} y ${lowerFirst(v2)} en ${lowerFirst(pob)} de ${org}, ${lugar} - ${anio}.`,
+        hipotesis: `${perfil.conectorHip}, ${lowerFirst(v1)} ${nexoHipotesis} ${lowerFirst(v2)} en ${lowerFirst(pob)} de ${org}, ${lugar} - ${anio}.`
+      };
+
+      const dimsV1 = s.v1Dimensions.map((d, i) => (d.name || '').trim() || `dimensión ${i + 1} de ${lowerFirst(v1)}`);
+      const dimsV2 = s.v2Dimensions.map((d, i) => (d.name || '').trim() || `dimensión ${i + 1} de ${lowerFirst(v2)}`);
+
+      const especificos = [];
+      const mode = s.cruceMode || 'dimV1_vs_V2';
+
+      if (mode === 'V1_vs_dimV2') {
+        dimsV2.forEach((dim2, idx) => {
+          especificos.push({
+            num: idx + 1,
+            problema: `${nexoProblema} ${lowerFirst(v1)} con ${lowerFirst(dim2)} en ${lowerFirst(pob)} de ${org}, ${lugar} - ${anio}?`,
+            objetivo: `${perfil.conectorObjEsp} ${lowerFirst(verboObjetivoGeneral)} ${lowerFirst(v1)} y ${lowerFirst(dim2)} en ${lowerFirst(pob)} de ${org}, ${lugar} - ${anio}.`,
+            hipotesis: `${perfil.conectorHip}, ${lowerFirst(v1)} ${nexoHipotesis} ${lowerFirst(dim2)} en ${lowerFirst(pob)} de ${org}, ${lugar} - ${anio}.`
+          });
+        });
+      } else {
+        dimsV1.forEach((dim1, idx) => {
+          especificos.push({
+            num: idx + 1,
+            problema: `${nexoProblema} ${lowerFirst(dim1)} y ${lowerFirst(v2)} en ${lowerFirst(pob)} de ${org}, ${lugar} - ${anio}?`,
+            objetivo: `${perfil.conectorObjEsp} ${lowerFirst(verboObjetivoGeneral)} ${lowerFirst(dim1)} y ${lowerFirst(v2)} en ${lowerFirst(pob)} de ${org}, ${lugar} - ${anio}.`,
+            hipotesis: `${perfil.conectorHip}, ${lowerFirst(dim1)} ${nexoHipotesis} ${lowerFirst(v2)} en ${lowerFirst(pob)} de ${org}, ${lugar} - ${anio}.`
+          });
+        });
+      }
+
+      return { general, especificos };
+    }
+
+    /**
+     * RENDERIZADO DE DIMENSIONES Y TABLAS
+     */
+    function renderDimensionEditors() {
+      const v1List = document.getElementById('v1-dimensions-list');
+      const v2List = document.getElementById('v2-dimensions-list');
+      const lblV1 = document.getElementById('label-v1-dims');
+      const lblV2 = document.getElementById('label-v2-dims');
+
+      if (lblV1) lblV1.textContent = `Dimensiones de ${state.v1.trim() || 'Variable 1'}`;
+      if (lblV2) lblV2.textContent = `Dimensiones de ${state.v2.trim() || 'Variable 2'}`;
+
+      if (v1List) {
+        v1List.innerHTML = state.v1Dimensions.map((dim, idx) => `
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-[#0b4f8a] w-6">D${idx + 1}.</span>
+            <input type="text" value="${escapeHTML(dim.name)}" oninput="updateDimensionName('v1', ${idx}, this.value)" placeholder="Nombre de dimensión ${idx + 1} (V1)" class="flex-1 rounded-xl border border-[#bae6fd] bg-white px-3 py-1.5 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b4f8a]" />
+            ${state.v1Dimensions.length > 1 ? `<button type="button" onclick="removeDimension('v1', ${idx})" class="text-xs text-rose-600 hover:bg-rose-50 px-2 py-1 rounded-lg font-bold cursor-pointer" title="Eliminar">✕</button>` : ''}
+          </div>
+        `).join('');
+      }
+
+      if (v2List) {
+        v2List.innerHTML = state.v2Dimensions.map((dim, idx) => `
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-[#1e3a8a] w-6">D${idx + 1}.</span>
+            <input type="text" value="${escapeHTML(dim.name)}" oninput="updateDimensionName('v2', ${idx}, this.value)" placeholder="Nombre de dimensión ${idx + 1} (V2)" class="flex-1 rounded-xl border border-[#fbcfe8] bg-white px-3 py-1.5 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]" />
+            ${state.v2Dimensions.length > 1 ? `<button type="button" onclick="removeDimension('v2', ${idx})" class="text-xs text-rose-600 hover:bg-rose-50 px-2 py-1 rounded-lg font-bold cursor-pointer" title="Eliminar">✕</button>` : ''}
+          </div>
+        `).join('');
+      }
+    }
+
+    function addDimension(which) {
+      const target = which === 'v1' ? state.v1Dimensions : state.v2Dimensions;
+      target.push({ name: '', indicators: [], items: [], scale: 'Ordinal (Likert)' });
+      distributeFiveItemsOnArray(target);
+      buildQuestionsFromState(state, true);
+      updateAll(false);
+    }
+
+    function removeDimension(which, idx) {
+      const target = which === 'v1' ? state.v1Dimensions : state.v2Dimensions;
+      if (target.length <= 1) return;
+      target.splice(idx, 1);
+      distributeFiveItemsOnArray(target);
+      buildQuestionsFromState(state, true);
+      updateAll(false);
+    }
+
+    function updateDimensionName(which, idx, value) {
+      const target = which === 'v1' ? state.v1Dimensions : state.v2Dimensions;
+      target[idx].name = value;
+      buildQuestionsFromState(state, true);
+      renderPOHTable();
+      renderOVTable();
+      renderMatrizTable();
+      renderAnexoSection();
+    }
+
+    function renderPOHTable() {
+      const tbody = document.getElementById('poh-tbody');
+      if (!tbody) return;
+      const { general, especificos } = buildPOHData(state);
+
+      let rowsHTML = `
+        <tr>
+          <td class="font-bold text-[#0b4f8a]">General</td>
+          <td>${escapeHTML(general.problema)}</td>
+          <td>${escapeHTML(general.objetivo)}</td>
+          <td>${escapeHTML(general.hipotesis)}</td>
+        </tr>
+      `;
+
+      especificos.forEach(esp => {
+        rowsHTML += `
+          <tr>
+            <td class="font-bold text-[#1e3a8a]">Específico ${esp.num}</td>
+            <td>${escapeHTML(esp.problema)}</td>
+            <td>${escapeHTML(esp.objetivo)}</td>
+            <td>${escapeHTML(esp.hipotesis)}</td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = rowsHTML;
+    }
+
+    function renderOVTable() {
+      const tbody = document.getElementById('ov-tbody');
+      if (!tbody) return;
+
+      const v1Count = countVariableItems(state.v1Dimensions);
+      const v2Count = countVariableItems(state.v2Dimensions);
+
+      const b1 = document.getElementById('badge-v1-items');
+      const b2 = document.getElementById('badge-v2-items');
+      const warnBox = document.getElementById('items-warning-box');
+
+      if (b1) {
+        b1.textContent = `V1: ${v1Count} / 5 ítems`;
+        b1.className = v1Count === 5
+          ? 'bg-[#0b4f8a] text-white px-2.5 py-1 rounded-full text-xs font-bold'
+          : 'bg-rose-600 text-white px-2.5 py-1 rounded-full text-xs font-bold';
+      }
+      if (b2) {
+        b2.textContent = `V2: ${v2Count} / 5 ítems`;
+        b2.className = v2Count === 5
+          ? 'bg-[#1e3a8a] text-white px-2.5 py-1 rounded-full text-xs font-bold'
+          : 'bg-rose-600 text-white px-2.5 py-1 rounded-full text-xs font-bold';
+      }
+      if (warnBox) {
+        if (v1Count !== 5 || v2Count !== 5) warnBox.classList.remove('hidden');
+        else warnBox.classList.add('hidden');
+      }
+
+      const v1Name = state.v1.trim() || 'Variable 1';
+      const v2Name = state.v2.trim() || 'Variable 2';
+
+      const buildGroupRows = (which, varTitle, defVal, dims) => {
+        return dims.map((dim, idx) => {
+          const isFirst = idx === 0;
+          const indicatorsText = (dim.indicators || []).join(', ');
+          const itemsText = (dim.items || []).join(', ');
+          return `
+            <tr>
+              ${isFirst ? `
+                <td rowspan="${dims.length}" class="font-bold text-[#0b4f8a] bg-white/80">
+                  <div class="text-xs uppercase text-[#1e3a8a] mb-1">${which === 'v1' ? 'Variable 1' : 'Variable 2'}</div>
+                  <div class="text-sm font-extrabold">${escapeHTML(varTitle)}</div>
+                </td>
+                <td rowspan="${dims.length}">
+                  <textarea rows="4" oninput="updateVariableDefinition('${which}', this.value)" placeholder="Definición conceptual y operacional de ${escapeHTML(varTitle)}..." class="w-full rounded-lg border border-[#bae6fd] bg-white/90 p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b4f8a]">${escapeHTML(defVal)}</textarea>
+                </td>
+              ` : ''}
+              <td>
+                <input type="text" value="${escapeHTML(dim.name)}" oninput="updateDimensionName('${which}', ${idx}, this.value)" placeholder="Dimensión ${idx + 1}" class="w-full rounded-lg border border-[#bae6fd] bg-white/90 px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b4f8a]" />
+              </td>
+              <td>
+                <textarea rows="2" oninput="updateDimensionIndicators('${which}', ${idx}, this.value)" placeholder="Indicadores separados por coma..." class="w-full rounded-lg border border-[#bae6fd] bg-white/90 p-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b4f8a]">${escapeHTML(indicatorsText)}</textarea>
+              </td>
+              <td>
+                <textarea rows="2" oninput="updateDimensionItems('${which}', ${idx}, this.value)" placeholder="Ítem 1, Ítem 2..." class="w-full rounded-lg border border-[#bae6fd] bg-white/90 p-2 text-xs font-semibold text-[#0b4f8a] focus:outline-none focus:ring-2 focus:ring-[#0b4f8a]">${escapeHTML(itemsText)}</textarea>
+              </td>
+              <td>
+                <input type="text" value="${escapeHTML(dim.scale || 'Ordinal (Likert)')}" oninput="updateDimensionScale('${which}', ${idx}, this.value)" class="w-full rounded-lg border border-[#bae6fd] bg-white/90 px-2 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b4f8a]" />
+              </td>
+            </tr>
+          `;
+        }).join('');
+      };
+
+      tbody.innerHTML =
+        buildGroupRows('v1', v1Name, state.v1Definicion, state.v1Dimensions) +
+        buildGroupRows('v2', v2Name, state.v2Definicion, state.v2Dimensions);
+    }
+
+    function updateVariableDefinition(which, value) {
+      if (which === 'v1') state.v1Definicion = value;
+      else state.v2Definicion = value;
+    }
+
+    function updateDimensionIndicators(which, idx, rawText) {
+      const target = which === 'v1' ? state.v1Dimensions : state.v2Dimensions;
+      target[idx].indicators = rawText.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+      buildQuestionsFromState(state, true);
+      renderAnexoSection();
+    }
+
+    function updateDimensionItems(which, idx, rawText) {
+      const target = which === 'v1' ? state.v1Dimensions : state.v2Dimensions;
+      const otherList = which === 'v1' ? state.v2Dimensions : state.v1Dimensions;
+
+      const parsed = parseItemsList(rawText);
+      const currentDimItems = target[idx].items || [];
+      const diff = parsed.length - currentDimItems.length;
+
+      if (diff > 0) {
+        const totalInVar = countVariableItems(target);
+        const allowedToAdd = Math.max(0, 5 - totalInVar);
+        const toAdd = parsed.slice(currentDimItems.length, currentDimItems.length + allowedToAdd);
+        target[idx].items = [...currentDimItems, ...toAdd];
+        if (toAdd.length < diff) {
+          showToast('Límite máximo: 5 ítems por variable.');
+        }
+      } else {
+        target[idx].items = parsed;
+      }
+
+      buildQuestionsFromState(state, true);
+      renderOVTable();
+      renderAnexoSection();
+    }
+
+    function updateDimensionScale(which, idx, value) {
+      const target = which === 'v1' ? state.v1Dimensions : state.v2Dimensions;
+      target[idx].scale = value;
+    }
+
+    function renderMatrizTable() {
+      const tbody = document.getElementById('matriz-tbody');
+      if (!tbody) return;
+
+      const { general, especificos } = buildPOHData(state);
+      const v1Name = state.v1.trim() || 'Variable 1';
+      const v2Name = state.v2.trim() || 'Variable 2';
+
+      const problemasHTML = `
+        <p class="font-bold text-[#0b4f8a] mb-1">Problema General:</p>
+        <p class="mb-2">${escapeHTML(general.problema)}</p>
+        <p class="font-bold text-[#1e3a8a] mb-1">Problemas Específicos:</p>
+        <ul class="list-disc pl-4 space-y-1">
+          ${especificos.map(e => `<li>${escapeHTML(e.problema)}</li>`).join('')}
+        </ul>
+      `;
+
+      const objetivosHTML = `
+        <p class="font-bold text-[#0b4f8a] mb-1">Objetivo General:</p>
+        <p class="mb-2">${escapeHTML(general.objetivo)}</p>
+        <p class="font-bold text-[#1e3a8a] mb-1">Objetivos Específicos:</p>
+        <ul class="list-disc pl-4 space-y-1">
+          ${especificos.map(e => `<li>${escapeHTML(e.objetivo)}</li>`).join('')}
+        </ul>
+      `;
+
+      const hipotesisHTML = `
+        <p class="font-bold text-[#0b4f8a] mb-1">Hipótesis General:</p>
+        <p class="mb-2">${escapeHTML(general.hipotesis)}</p>
+        <p class="font-bold text-[#1e3a8a] mb-1">Hipótesis Específicas:</p>
+        <ul class="list-disc pl-4 space-y-1">
+          ${especificos.map(e => `<li>${escapeHTML(e.hipotesis)}</li>`).join('')}
+        </ul>
+      `;
+
+      const variablesHTML = `
+        <p class="font-bold text-[#0b4f8a]">V1: ${escapeHTML(v1Name)}</p>
+        <ul class="list-disc pl-4 mb-2 text-xs">
+          ${state.v1Dimensions.map((d, i) => `<li>${escapeHTML(d.name || `Dimensión ${i + 1}`)}</li>`).join('')}
+        </ul>
+        <p class="font-bold text-[#1e3a8a]">V2: ${escapeHTML(v2Name)}</p>
+        <ul class="list-disc pl-4 text-xs">
+          ${state.v2Dimensions.map((d, i) => `<li>${escapeHTML(d.name || `Dimensión ${i + 1}`)}</li>`).join('')}
+        </ul>
+      `;
+
+      const m = state.metodologia;
+      const metodologiaHTML = `
+        <div class="space-y-1 text-xs">
+          <p><strong>Enfoque:</strong> ${escapeHTML(m.enfoque)}</p>
+          <p><strong>Tipo:</strong> ${escapeHTML(m.tipo)}</p>
+          <p><strong>Diseño:</strong> ${escapeHTML(m.diseno)}</p>
+          <p><strong>Técnica:</strong> ${escapeHTML(m.tecnica)}</p>
+          <p><strong>Instrumento:</strong> ${escapeHTML(m.instrumento)}</p>
+        </div>
+      `;
+
+      tbody.innerHTML = `
+        <tr>
+          <td>${problemasHTML}</td>
+          <td>${objetivosHTML}</td>
+          <td>${hipotesisHTML}</td>
+          <td>${variablesHTML}</td>
+          <td>${metodologiaHTML}</td>
+        </tr>
+      `;
+    }
+
+    /**
+     * =======================================================================
+     * RENDERIZADO Y LÓGICA DEL ANEXO: CUESTIONARIO LIKERT (1–5) + INVERSIÓN
+     * =======================================================================
+     */
+    function getScaleItems() {
+      const presetKey = state.anexo?.scalePreset || 'acuerdo';
+      return SCALE_PRESETS[presetKey] || SCALE_PRESETS.acuerdo;
+    }
+
+    function updateScalePreset(presetKey) {
+      state.anexo.scalePreset = presetKey;
+      renderAnexoSection();
+    }
+
+    function updateAnexoMeta() {
+      const lawInput = document.getElementById('anexo-conf-law');
+      const lawVal = lawInput ? lawInput.value.trim() : '';
+      state.anexo.confLaw = lawVal;
+      state.anexo.confidentialityText = lawVal
+        ? `Cuestionario confidencial y anónimo amparado en ${lawVal}.`
+        : 'Cuestionario confidencial y anónimo amparado en el Decreto Legislativo N.° 604 (Secreto Estadístico) y la Ley N.° 29733.';
+      const banner = document.getElementById('anexo-confidentiality-banner');
+      if (banner) banner.textContent = state.anexo.confidentialityText;
+    }
+
+    function syncConfidentialityEdit() {
+      const banner = document.getElementById('anexo-confidentiality-banner');
+      if (banner) state.anexo.confidentialityText = banner.innerText.trim();
+    }
+
+    function syncInstructionsEdit() {
+      const inst = document.getElementById('anexo-instructions-text');
+      if (inst) state.anexo.instructionsText = inst.innerText.trim();
+    }
+
+    function handleLikertImageUpload(levelIdx, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        state.anexo.likertImages[levelIdx] = evt.target.result;
+        renderAnexoSection();
+        showToast(`Imagen cargada para el nivel Likert ${levelIdx + 1}.`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearLikertImages() {
+      state.anexo.likertImages = [null, null, null, null, null];
+      renderAnexoSection();
+      showToast('Se restablecieron los íconos por defecto de la escala Likert.');
+    }
+
+    function addDemographicField() {
+      const num = state.anexo.demographics.length + 1;
+      state.anexo.demographics.push({
+        label: `Dato sociodemográfico ${num}`,
+        options: ['Opción A', 'Opción B', 'Opción C']
+      });
+      renderAnexoSection();
+    }
+
+    function renderLikertBadgeContent(levelIndex) {
+      const scaleItems = getScaleItems();
+      const item = scaleItems[levelIndex];
+      const customImg = state.anexo.likertImages?.[levelIndex];
+      if (customImg) {
+        return `<img src="${customImg}" alt="Nivel ${item.value}" class="w-10 h-10 object-cover rounded-lg mx-auto border border-[#bae6fd]" />`;
+      }
+      return `<span class="text-xl leading-none">${item.emoji}</span>`;
+    }
+
+    function renderAnexoSection() {
+      const scaleItems = getScaleItems();
+      const titleEl = document.getElementById('anexo-title-display');
+      const confBanner = document.getElementById('anexo-confidentiality-banner');
+      const instEl = document.getElementById('anexo-instructions-text');
+      const lawInput = document.getElementById('anexo-conf-law');
+
+      const v1 = state.v1.trim() || 'Variable 1';
+      const v2 = state.v2.trim() || 'Variable 2';
+      const org = state.org.trim() || 'la Institución';
+      const lugar = state.lugar.trim() || 'Huaraz';
+      const anio = state.anio.trim() || '2026';
+
+      if (titleEl) {
+        titleEl.textContent = `ANEXO: CUESTIONARIO SOBRE ${v1.toUpperCase()} Y ${v2.toUpperCase()} — ${org.toUpperCase()}, ${lugar.toUpperCase()} - ${anio}`;
+      }
+      if (confBanner && document.activeElement !== confBanner) {
+        confBanner.textContent = state.anexo.confidentialityText;
+      }
+      if (instEl && document.activeElement !== instEl) {
+        instEl.textContent = state.anexo.instructionsText;
+      }
+      if (lawInput && document.activeElement !== lawInput) {
+        lawInput.value = state.anexo.confLaw || '';
+      }
+
+      // 1. Cargadores de imágenes JPG/PNG por nivel 1..5
+      const uploadersContainer = document.getElementById('likert-image-uploaders');
+      if (uploadersContainer) {
+        uploadersContainer.innerHTML = scaleItems.map((sc, idx) => `
+          <div class="bg-white border border-[#bae6fd] rounded-xl p-2.5 flex flex-col items-center text-center gap-1.5">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-[11px] font-extrabold text-[#0b4f8a]">Nivel ${sc.value}</span>
+              ${renderLikertBadgeContent(idx)}
+            </div>
+            <p class="text-[11px] text-slate-600 line-clamp-1">${escapeHTML(sc.label)}</p>
+            <label class="w-full text-[11px] font-bold bg-[#e0f2fe] hover:bg-[#bae6fd] text-[#0b4f8a] py-1 px-2 rounded-lg cursor-pointer transition">
+              Subir .JPG
+              <input type="file" accept="image/jpeg,image/jpg,image/png" onchange="handleLikertImageUpload(${idx}, this)" class="hidden" />
+            </label>
+          </div>
+        `).join('');
+      }
+
+      // 2. Datos sociodemográficos
+      const demoContainer = document.getElementById('demographic-fields-container');
+      if (demoContainer) {
+        demoContainer.innerHTML = state.anexo.demographics.map((demo, dIdx) => `
+          <div class="bg-[#f8fafc] border border-[#bae6fd] rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <input type="text" value="${escapeHTML(demo.label)}" oninput="state.anexo.demographics[${dIdx}].label = this.value" class="font-bold text-xs sm:text-sm text-[#0b4f8a] bg-transparent border-b border-transparent focus:border-[#0b4f8a] focus:outline-none flex-1" />
+              ${state.anexo.demographics.length > 1 ? `<button type="button" onclick="state.anexo.demographics.splice(${dIdx}, 1); renderAnexoSection();" class="no-print text-xs text-rose-600 font-bold cursor-pointer">✕</button>` : ''}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${demo.options.map((opt, oIdx) => `
+                <label class="inline-flex items-center gap-1.5 bg-white border border-[#bae6fd] px-2.5 py-1 rounded-lg text-xs text-slate-700 cursor-pointer">
+                  <input type="checkbox" class="rounded text-[#0b4f8a]" />
+                  <span>${escapeHTML(opt)}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 3. Leyenda visual de Escala Likert (1 al 5)
+      const legendContainer = document.getElementById('likert-legend-cards');
+      if (legendContainer) {
+        legendContainer.innerHTML = scaleItems.map((sc, idx) => `
+          <div class="bg-gradient-to-b from-[#f0f9ff] to-white border border-[#bae6fd] rounded-xl p-2.5 text-center flex flex-col items-center justify-between gap-1">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#0b4f8a] text-white text-xs font-extrabold">${sc.value}</span>
+            <div class="my-0.5">${renderLikertBadgeContent(idx)}</div>
+            <span class="text-[11px] font-semibold text-slate-800 leading-tight">${escapeHTML(sc.label)}</span>
+          </div>
+        `).join('');
+      }
+
+      // 4. Tabla de preguntas con botón de Inversión (R) y cálculo (6 - valor)
+      const qTbody = document.getElementById('anexo-questions-tbody');
+      if (qTbody) {
+        qTbody.innerHTML = state.anexo.questions.map((q, qIdx) => {
+          const origVal = q.selectedValue;
+          const invVal = (origVal !== null && origVal !== undefined) ? (6 - Number(origVal)) : null;
+          const analyzedScore = q.inverted ? invVal : origVal;
+
+          return `
+            <tr>
+              <td class="font-bold text-[#0b4f8a]">
+                ${escapeHTML(q.id)}
+                ${q.inverted ? `<span class="block mt-1 text-[10px] bg-amber-100 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded font-extrabold">INV (R)</span>` : ''}
+              </td>
+              <td class="text-xs">
+                <p class="font-bold text-[#1e3a8a]">${escapeHTML(q.varName)}</p>
+                <p class="text-slate-700">Dim.: ${escapeHTML(q.dimName)}</p>
+                <p class="text-slate-500 italic">Ind.: ${escapeHTML(q.indName)}</p>
+              </td>
+              <td>
+                <textarea rows="2" oninput="state.anexo.questions[${qIdx}].text = this.value" class="w-full rounded-lg border border-[#bae6fd] bg-white/95 p-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0b4f8a]">${escapeHTML(q.text)}</textarea>
+              </td>
+              <td>
+                <div class="flex items-center justify-between gap-1">
+                  ${scaleItems.map((sc, sIdx) => {
+                    const isSelected = Number(origVal) === sc.value;
+                    return `
+                      <button type="button" onclick="selectQuestionValue(${qIdx}, ${sc.value})" title="${sc.value} - ${sc.label}" class="flex flex-col items-center justify-center px-1.5 py-1 rounded-lg border text-xs transition cursor-pointer ${isSelected ? 'bg-[#0b4f8a] text-white border-[#0b4f8a] font-extrabold shadow-xs' : 'bg-white hover:bg-[#e0f2fe] text-slate-700 border-[#bae6fd]'}">
+                        <span>${sc.value}</span>
+                        <span class="text-[11px]">${state.anexo.likertImages?.[sIdx] ? '🖼️' : sc.emoji}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </td>
+              <td class="no-print text-xs">
+                <label class="inline-flex items-center gap-1.5 font-bold text-[#1e3a8a] cursor-pointer mb-1.5">
+                  <input type="checkbox" ${q.inverted ? 'checked' : ''} onchange="toggleQuestionInvert(${qIdx}, this.checked)" class="rounded text-[#0b4f8a]" />
+                  <span>Invertir (6 − X)</span>
+                </label>
+                <div class="text-[11px] text-slate-700 bg-white/80 border border-[#bae6fd] rounded-lg px-2 py-1">
+                  <div>Marcado: <strong>${origVal ?? '—'}</strong> | Inv.: <strong>${invVal ?? '—'}</strong></div>
+                  <div class="text-[#0b4f8a] font-semibold">Puntaje análisis: ${analyzedScore ?? '—'}</div>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // 5. Resumen de puntajes invertidos para análisis (ej. JASP)
+      const invertedQuestions = state.anexo.questions.filter(q => q.inverted);
+      const badgeEl = document.getElementById('inversion-stats-badge');
+      const detailEl = document.getElementById('inversion-summary-detail');
+
+      if (badgeEl) {
+        badgeEl.textContent = `${invertedQuestions.length} ${invertedQuestions.length === 1 ? 'ítem invertido' : 'ítems invertidos'}`;
+      }
+
+      if (detailEl) {
+        const answered = state.anexo.questions.filter(q => q.selectedValue !== null && q.selectedValue !== undefined);
+        if (answered.length === 0) {
+          detailEl.innerHTML = `Marca o selecciona valores en cualquier pregunta (o haz clic en <strong>"Probar ejemplo (4, 5, 4, 5...)"</strong>) y activa <strong>"Invertir (6 − X)"</strong> en los ítems que desees revertir para ver cómo cambian de 4, 5, 4, 5 a 2, 1, 2, 1.`;
+        } else {
+          const origSeries = answered.map(q => q.selectedValue).join(', ');
+          const invSeries = answered.map(q => q.inverted ? (6 - Number(q.selectedValue)) : Number(q.selectedValue)).join(', ');
+          const invIds = invertedQuestions.length > 0 ? invertedQuestions.map(q => q.id).join(', ') : 'ninguno';
+          detailEl.innerHTML = `
+            <strong>Serie original marcada:</strong> [${origSeries}] &nbsp;|&nbsp;
+            <strong>Serie final para análisis (con inversión aplicada en ${invIds}):</strong> [${invSeries}].
+          `;
+        }
+      }
+    }
+
+    function selectQuestionValue(qIdx, val) {
+      state.anexo.questions[qIdx].selectedValue = val;
+      if (state.anexo.autoInvertAll) {
+        state.anexo.questions[qIdx].inverted = true;
+      }
+      renderAnexoSection();
+    }
+
+    function toggleAutoInvertAll(checked) {
+      state.anexo.autoInvertAll = checked;
+      state.anexo.questions.forEach(q => {
+        q.inverted = checked;
+      });
+      renderAnexoSection();
+      showToast(checked
+        ? 'Inversión automática activada para todos los ítems (6 − X).'
+        : 'Inversión automática desactivada; puedes marcar ítems individuales.');
+    }
+
+    function toggleQuestionInvert(qIdx, checked) {
+      state.anexo.questions[qIdx].inverted = checked;
+      if (!checked) {
+        state.anexo.autoInvertAll = false;
+        const masterChk = document.getElementById('anexo-auto-invert-all');
+        if (masterChk) masterChk.checked = false;
+      }
+      renderAnexoSection();
+    }
+
+    function applySampleScores4545() {
+      const sample = [4, 5, 4, 5, 4, 5, 4, 5, 4, 5];
+      state.anexo.autoInvertAll = true;
+      const masterChk = document.getElementById('anexo-auto-invert-all');
+      if (masterChk) masterChk.checked = true;
+      state.anexo.questions.forEach((q, idx) => {
+        q.selectedValue = sample[idx % sample.length];
+        q.inverted = true;
+      });
+      renderAnexoSection();
+      showToast('Ejemplo aplicado: 4, 5, 4, 5 invertido automáticamente a 2, 1, 2, 1.');
+    }
+
+    function toggleQuestionInvert(qIdx, checked) {
+      state.anexo.questions[qIdx].inverted = checked;
+      renderAnexoSection();
+    }
+
+    function applySampleScores4545() {
+      const sample = [4, 5, 4, 5, 4, 5, 4, 5, 4, 5];
+      state.anexo.questions.forEach((q, idx) => {
+        q.selectedValue = sample[idx % sample.length];
+        if (idx < 4) q.inverted = true;
+      });
+      renderAnexoSection();
+      showToast('Ejemplo aplicado: 4, 5, 4, 5 con inversión activa (6 − X = 2, 1, 2, 1).');
+    }
+
+    /**
+     * ACTUALIZACIÓN GENERAL DE LA APLICACIÓN
+     */
+    function updateAll(syncInputsToState = true) {
+      if (syncInputsToState) {
+        state.autor = document.getElementById('autor')?.value || 'sampieri';
+        state.nivel = document.getElementById('nivel')?.value || 'correlacional';
+        state.var1 = document.getElementById('var1')?.value || '';
+        state.var2 = document.getElementById('var2')?.value || '';
+        state.rubro = document.getElementById('rubro')?.value || '';
+        state.org = document.getElementById('org')?.value || '';
+        state.poblacion = document.getElementById('poblacion')?.value || '';
+        state.lugar = document.getElementById('lugar')?.value || '';
+        state.anio = document.getElementById('anio')?.value || '2026';
+        state.cruceMode = document.getElementById('cruceMode')?.value || 'dimV1_vs_V2';
+      }
+
+      const perfil = perfilesAutores[state.autor] || perfilesAutores.sampieri;
+      const badgeAutor = document.getElementById('badgeAutor');
+      const badgeNivel = document.getElementById('badgeNivel');
+      const badgeRubro = document.getElementById('badgeRubro');
+      const formatoDisplay = document.getElementById('formato-auto-display');
+      const infoAutor = document.getElementById('infoAutor');
+      const warnBox = document.getElementById('warningBox');
+      const tituloEl = document.getElementById('titulo-output');
+
+      if (badgeAutor) badgeAutor.textContent = perfil.nombre;
+      if (badgeNivel) badgeNivel.textContent = state.nivel === 'explicativo' ? 'Nivel Explicativo' : 'Nivel Correlacional';
+      if (badgeRubro) badgeRubro.textContent = state.rubro.trim() ? state.rubro.trim() : 'Sin rubro';
+
+      if (formatoDisplay) {
+        formatoDisplay.textContent = state.nivel === 'explicativo'
+          ? 'Influencia directa (Nivel Explicativo)'
+          : 'Relación directa (Nivel Correlacional)';
+      }
+
+      if (infoAutor) {
+        infoAutor.textContent = perfil.enfoque;
+      }
+
+      const allFilled = [state.var1, state.var2, state.rubro, state.org, state.poblacion, state.lugar, state.anio]
+        .every(v => v && v.trim().length > 0);
+      if (warnBox) {
+        if (!allFilled) warnBox.classList.remove('hidden');
+        else warnBox.classList.add('hidden');
+      }
+
+      const activeTitle = state.isTitleManuallyEdited && state.customTitle
+        ? state.customTitle
+        : generateAutoTitle(state);
+
+      if (tituloEl && document.activeElement !== tituloEl) {
+        tituloEl.textContent = activeTitle;
+      }
+      updateWordCountBadge(activeTitle);
+
+      buildQuestionsFromState(state, true);
+      renderDimensionEditors();
+      renderPOHTable();
+      renderOVTable();
+      renderMatrizTable();
+      renderAnexoSection();
+    }
+
+    /**
+     * COPIAR, DESCARGAR Y EXPORTAR A WORD APA (.DOC)
+     */
+    function copySectionText(elementId, toastMsg) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const text = el.innerText.trim();
+      navigator.clipboard?.writeText(text).then(() => showToast(toastMsg)).catch(() => showToast('Copiado'));
+    }
+
+    function copiarOPH() {
+      const { general, especificos } = buildPOHData(state);
+      let out = `PROBLEMAS\nGeneral: ${general.problema}\n`;
+      especificos.forEach(e => { out += `Específico ${e.num}: ${e.problema}\n`; });
+      out += `\nOBJETIVOS\nGeneral: ${general.objetivo}\n`;
+      especificos.forEach(e => { out += `Específico ${e.num}: ${e.objetivo}\n`; });
+      out += `\nHIPÓTESIS\nGeneral: ${general.hipotesis}\n`;
+      especificos.forEach(e => { out += `Específico ${e.num}: ${e.hipotesis}\n`; });
+      navigator.clipboard?.writeText(out).then(() => showToast('Matriz POH copiada al portapapeles.'));
+    }
+
+    function descargarOPH() {
+      const { general, especificos } = buildPOHData(state);
+      const titleText = document.getElementById('titulo-output')?.innerText.trim() || generateAutoTitle(state);
+      let content = `TÍTULO:\n${titleText}\n\n`;
+      content += `PROBLEMAS\nGeneral: ${general.problema}\n` + especificos.map(e => `Específico ${e.num}: ${e.problema}`).join('\n') + '\n\n';
+      content += `OBJETIVOS\nGeneral: ${general.objetivo}\n` + especificos.map(e => `Específico ${e.num}: ${e.objetivo}`).join('\n') + '\n\n';
+      content += `HIPÓTESIS\nGeneral: ${general.hipotesis}\n` + especificos.map(e => `Específico ${e.num}: ${e.hipotesis}`).join('\n');
+
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Matriz_POH_UNASAM.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Archivo Matriz_POH_UNASAM.txt descargado.');
+    }
+
+    function copyTableHTML(tableId, label) {
+      const table = document.getElementById(tableId);
+      if (!table) return;
+      try {
+        const blob = new Blob([table.outerHTML], { type: 'text/html' });
+        const item = new ClipboardItem({ 'text/html': blob, 'text/plain': new Blob([table.innerText], { type: 'text/plain' }) });
+        navigator.clipboard.write([item]).then(() => showToast(`${label} copiada con formato.`));
+      } catch {
+        navigator.clipboard?.writeText(table.innerText).then(() => showToast(`${label} copiada.`));
+      }
+    }
+
+    function exportToWord() {
+      const titleText = document.getElementById('titulo-output')?.innerText.trim() || generateAutoTitle(state);
+      const pohHTML = document.getElementById('poh-table')?.outerHTML || '';
+      const ovHTML = document.getElementById('ov-table')?.outerHTML || '';
+      const matrizHTML = document.getElementById('matriz-table')?.outerHTML || '';
+
+      const scaleItems = getScaleItems();
+      const qRows = state.anexo.questions.map(q => {
+        const orig = q.selectedValue ?? '—';
+        const inv = (q.selectedValue !== null && q.selectedValue !== undefined && q.inverted) ? (6 - Number(q.selectedValue)) : '—';
+        return `
+          <tr>
+            <td>${escapeHTML(q.id)}${q.inverted ? ' (R)' : ''}</td>
+            <td><strong>${escapeHTML(q.varName)}</strong><br/>Dim.: ${escapeHTML(q.dimName)}<br/>Ind.: ${escapeHTML(q.indName)}</td>
+            <td>${escapeHTML(q.text)}</td>
+            <td style="text-align:center;">1 &nbsp; 2 &nbsp; 3 &nbsp; 4 &nbsp; 5</td>
+            <td style="text-align:center;">Orig: ${orig} | Inv: ${inv}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const docHTML = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <title>${escapeHTML(titleText)}</title>
+          <style>
+            body { font-family: "Times New Roman", Times, serif; font-size: 12pt; color: #000; }
+            h1, h2, h3 { color: #0b4f8a; }
+            table { width: 100%; border-collapse: collapse; margin-bottom: 18pt; }
+            th, td { border: 1px solid #333; padding: 6pt; text-align: left; vertical-align: top; font-size: 10.5pt; }
+            th { background-color: #e0f2fe; font-weight: bold; }
+            .page-break { page-break-before: always; }
+          </style>
+        </head>
+        <body>
+          <h2>Título de Investigación</h2>
+          <p><strong>${escapeHTML(titleText)}</strong></p>
+
+          <h2>Matriz POH (Problemas, Objetivos e Hipótesis)</h2>
+          ${pohHTML}
+
+          <h2>Tabla de Operacionalización de Variables (OV)</h2>
+          ${ovHTML}
+
+          <h2>Matriz de Consistencia</h2>
+          ${matrizHTML}
+
+          <div class="page-break"></div>
+          <h2>Anexo: Cuestionario con Escala Likert (1–5)</h2>
+          <p><em>${escapeHTML(state.anexo.confidentialityText)}</em></p>
+          <p>${escapeHTML(state.anexo.instructionsText)}</p>
+          <p><strong>Escala Likert (1–5):</strong> ${scaleItems.map(s => `${s.value} = ${s.label}`).join(' | ')}</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Ítem</th>
+                <th>Variable / Dim. / Ind.</th>
+                <th>Enunciado</th>
+                <th>Alternativas (1–5)</th>
+                <th>Puntaje / Inversión (6−X)</th>
+              </tr>
+            </thead>
+            <tbody>${qRows}</tbody>
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', docHTML], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Proyecto_OPH_y_Anexo_Cuestionario_UNASAM.doc';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Documento Word (.doc) con Matriz y Anexo Cuestionario descargado.');
+    }
+
+    /**
+     * ALMACENAMIENTO LOCAL (MIS PROYECTOS)
+     */
+    function getSavedCases() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function refreshSavedCasesSelect() {
+      const select = document.getElementById('savedCasesSelect');
+      if (!select) return;
+      const cases = getSavedCases();
+      const keys = Object.keys(cases);
+      select.innerHTML = `<option value="">Mis proyectos (${keys.length})</option>` +
+        keys.map(k => `<option value="${escapeHTML(k)}">${escapeHTML(k)}</option>`).join('');
+    }
+
+    function saveCaseToStorage() {
+      const name = (state.org || state.v1 || `Proyecto_${new Date().toLocaleTimeString()}`).trim();
+      const cases = getSavedCases();
+      cases[name] = JSON.parse(JSON.stringify(state));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cases));
+      refreshSavedCasesSelect();
+      showToast(`Proyecto "${name}" guardado.`);
+    }
+
+    function loadCaseFromStorage(key) {
+      if (!key) return;
+      const cases = getSavedCases();
+      if (!cases[key]) return;
+      state = Object.assign(createCleanState(), cases[key]);
+      hydrateInputsFromState();
+      updateAll(false);
+      showToast(`Proyecto "${key}" cargado.`);
+    }
+
+    function resetAllData() {
+      state = createCleanState();
+      hydrateInputsFromState();
+      updateAll(false);
+      showToast('Todos los campos se limpiaron.');
+    }
+
+    function hydrateInputsFromState() {
+      const map = {
+        autor: state.autor,
+        nivel: state.nivel,
+        var1: state.var1,
+        var2: state.var2,
+        rubro: state.rubro,
+        org: state.org,
+        poblacion: state.poblacion,
+        lugar: state.lugar,
+        anio: state.anio,
+        cruceMode: state.cruceMode,
+        'anexo-scale-preset': state.anexo?.scalePreset || 'acuerdo',
+        'anexo-conf-law': state.anexo?.confLaw || ''
+      };
+      Object.entries(map).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      });
+    }
+
+    // Inicialización
+    document.addEventListener('DOMContentLoaded', () => {
+      refreshSavedCasesSelect();
+      hydrateInputsFromState();
+      updateAll(false);
+    });
+  </script>
+</body>
+</html>
